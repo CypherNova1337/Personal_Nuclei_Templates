@@ -9,7 +9,7 @@ corroborated evidence of the issue, so results are worth triaging. Where a templ
 is based on public research or a CVE, the original research is credited in the
 template's `reference:` list.
 
-> ⚠️ **Authorized use only.** These templates are for testing systems you own or
+>  **Authorized use only.** These templates are for testing systems you own or
 > are explicitly permitted to test. You are responsible for how you use them.
 
 ---
@@ -51,7 +51,7 @@ Some templates depend on Nuclei features:
 
 - **Interactsh** (out-of-band) is used by `response-based-ssrf.yaml`. It is enabled
   by default; use `-no-interactsh` to disable.
-- **Fuzzing / DAST** (`-dast`) is required for the query-parameter fuzzing templates
+- Fuzzing / DAST (`-dast`) is required for the query-parameter fuzzing templates
   (`error-based-sqli`, `linux-lfi-comprehensive`, `response-based-ssrf`).
 
 Validate everything before use:
@@ -154,12 +154,12 @@ _56 templates across 7 categories._
 
 ## Design principles
 
-- **Low false positives.** Findings require multiple corroborating signals
+- Low false positives. Findings require multiple corroborating signals
   (e.g. content structure + status + content-type), unique random markers instead
   of literal `evil.com`-style strings, and negative matchers to rule out HTML
   fallback pages. CORS, for example, only fires on an arbitrary *external* origin
   reflected together with `Access-Control-Allow-Credentials: true` and a baseline
-  differential — not on plain origin reflection.
+  differential - not on plain origin reflection.
 - **Modern Nuclei v3 syntax.** All templates use the `http:` protocol block and
   pass `nuclei -validate`.
 - **Actionable metadata.** Each template carries a clear description, severity,
